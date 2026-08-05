@@ -1,0 +1,169 @@
+{
+  "quote_id": "QR2026080500511",
+  "generated_at": "2026-08-05T18:31:45.907630+00:00",
+  "message_count": 10,
+  "parties": [
+    "Trading Tool",
+    "RTMA",
+    "TWB"
+  ],
+  "time_window": {
+    "start": "2026-08-05T09:30:00",
+    "end": "2026-08-05T09:30:00.723000",
+    "duration_ms": 723.0
+  },
+  "messages_by_party": {
+    "Trading Tool": 2,
+    "RTMA": 5,
+    "TWB": 3
+  },
+  "messages_by_type": {
+    "QuoteRequest": 2,
+    "Quote": 2,
+    "NewOrderSingle": 2,
+    "ExecutionReport": 4
+  },
+  "hop_latencies": [
+    {
+      "index": 1,
+      "from_msgtype": "QuoteRequest",
+      "to_msgtype": "QuoteRequest",
+      "from_party": "Trading Tool",
+      "to_party": "RTMA",
+      "timestamp": "2026-08-05T09:30:00.003000",
+      "latency_ms": 3.0,
+      "severity": "good"
+    },
+    {
+      "index": 2,
+      "from_msgtype": "QuoteRequest",
+      "to_msgtype": "Quote",
+      "from_party": "RTMA",
+      "to_party": "TWB",
+      "timestamp": "2026-08-05T09:30:00.095000",
+      "latency_ms": 92.0,
+      "severity": "good"
+    },
+    {
+      "index": 3,
+      "from_msgtype": "Quote",
+      "to_msgtype": "Quote",
+      "from_party": "TWB",
+      "to_party": "RTMA",
+      "timestamp": "2026-08-05T09:30:00.098000",
+      "latency_ms": 3.0,
+      "severity": "good"
+    },
+    {
+      "index": 4,
+      "from_msgtype": "Quote",
+      "to_msgtype": "NewOrderSingle",
+      "from_party": "RTMA",
+      "to_party": "Trading Tool",
+      "timestamp": "2026-08-05T09:30:00.260000",
+      "latency_ms": 162.0,
+      "severity": "warning"
+    },
+    {
+      "index": 5,
+      "from_msgtype": "NewOrderSingle",
+      "to_msgtype": "NewOrderSingle",
+      "from_party": "Trading Tool",
+      "to_party": "RTMA",
+      "timestamp": "2026-08-05T09:30:00.263000",
+      "latency_ms": 3.0,
+      "severity": "good"
+    },
+    {
+      "index": 6,
+      "from_msgtype": "NewOrderSingle",
+      "to_msgtype": "ExecutionReport",
+      "from_party": "RTMA",
+      "to_party": "TWB",
+      "timestamp": "2026-08-05T09:30:00.283000",
+      "latency_ms": 20.0,
+      "severity": "good"
+    },
+    {
+      "index": 7,
+      "from_msgtype": "ExecutionReport",
+      "to_msgtype": "ExecutionReport",
+      "from_party": "TWB",
+      "to_party": "RTMA",
+      "timestamp": "2026-08-05T09:30:00.286000",
+      "latency_ms": 3.0,
+      "severity": "good"
+    },
+    {
+      "index": 8,
+      "from_msgtype": "ExecutionReport",
+      "to_msgtype": "ExecutionReport",
+      "from_party": "RTMA",
+      "to_party": "TWB",
+      "timestamp": "2026-08-05T09:30:00.720000",
+      "latency_ms": 434.0,
+      "severity": "critical"
+    },
+    {
+      "index": 9,
+      "from_msgtype": "ExecutionReport",
+      "to_msgtype": "ExecutionReport",
+      "from_party": "TWB",
+      "to_party": "RTMA",
+      "timestamp": "2026-08-05T09:30:00.723000",
+      "latency_ms": 3.0,
+      "severity": "good"
+    }
+  ],
+  "milestones": {
+    "quote_response_RTMA": {
+      "label": "RTMA quote response time",
+      "latency_ms": 98.0,
+      "severity": "good"
+    },
+    "quote_response_TWB": {
+      "label": "TWB quote response time",
+      "latency_ms": 92.0,
+      "severity": "good"
+    },
+    "order_ack_RTMA": {
+      "label": "Order ack latency (RTMA)",
+      "latency_ms": 26.0,
+      "severity": "good"
+    },
+    "ack_to_fill_RTMA": {
+      "label": "Ack to fill latency (RTMA)",
+      "latency_ms": 437.0,
+      "severity": "critical"
+    },
+    "order_ack_TWB": {
+      "label": "Order ack latency (TWB)",
+      "latency_ms": 20.0,
+      "severity": "good"
+    },
+    "ack_to_fill_TWB": {
+      "label": "Ack to fill latency (TWB)",
+      "latency_ms": 437.0,
+      "severity": "critical"
+    }
+  },
+  "warnings": [
+    "hop 4 (Quote -> NewOrderSingle) latency 162.0ms is warning",
+    "hop 8 (ExecutionReport -> ExecutionReport) latency 434.0ms is critical",
+    "Ack to fill latency (RTMA): 437.0ms is critical",
+    "Ack to fill latency (TWB): 437.0ms is critical"
+  ],
+  "data_quality": {
+    "source_files": [
+      "/Users/paul/myFiles/PROJECTS/PROO02_fixAnalyser/data/client_leg.log",
+      "/Users/paul/myFiles/PROJECTS/PROO02_fixAnalyser/data/market_dump.log",
+      "/Users/paul/myFiles/PROJECTS/PROO02_fixAnalyser/data/market_leg.log"
+    ],
+    "audit_trail": "/Users/paul/myFiles/PROJECTS/PROO02_fixAnalyser/data/QR2026080500511.jsonl",
+    "lines_matched": 15,
+    "raw_captures": 15,
+    "logical_messages": 10,
+    "duplicate_captures_collapsed": 5,
+    "skipped": []
+  }
+}
