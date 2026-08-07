@@ -6,70 +6,44 @@
 <title>FIX Flow Report -- QR2026080500511</title>
 <style>
 :root {
-  --surface:#fcfcfb; --page:#f9f9f7; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
-  --gridline:#e1e0d9; --baseline:#c3c2b7; --border:rgba(11,11,11,0.10);
-  --good:#0ca30c; --warning:#fab219; --critical:#d03b3b;
+  --surface:#ffffff; --page:#f4f6f8; --ink:#101a24;
+  --ink-2:#3c4a5c; --muted:#6b7688; --gridline:#dde2e8;
+  --border:rgba(16,26,36,0.12); --critical:#9c2f2f;
 }
 * { box-sizing: border-box; }
 body {
-  margin: 0; background: var(--page); color: var(--ink);
+  margin: 0; background: var(--page); color: var(--ink); border-top: 3px solid var(--ink);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 14px; line-height: 1.5;
 }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; }
-header.report-header { margin-bottom: 28px; }
-header.report-header h1 { font-size: 22px; margin: 0 0 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 36px 24px 64px; }
+header.report-header {
+  margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--gridline);
+}
+header.report-header h1 {
+  font-size: 19px; margin: 0 0 6px; font-weight: 700; letter-spacing: .01em;
+  text-transform: uppercase;
+}
 header.report-header .subtitle { color: var(--ink-2); font-size: 13px; }
 header.report-header .subtitle code {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
-  padding: 1px 6px; font-size: 12px;
-}
-section { margin-bottom: 32px; }
-h2 {
-  font-size: 13px; text-transform: uppercase; letter-spacing: .04em;
-  color: var(--ink-2); margin: 0 0 12px; font-weight: 600;
+  background: var(--page); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1px 6px; font-size: 12px; font-weight: 600;
 }
 .card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-  padding: 20px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+  padding: 24px;
 }
 .scroll-x { overflow-x: auto; }
-.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-.stat-tile {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-  padding: 14px 16px;
+.diagram svg { display: block; margin: 0 auto; }
+.skipped {
+  margin: 0 0 20px; padding: 10px 14px; border-left: 3px solid var(--critical);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 0 3px 3px 0;
+  font-size: 13px; color: var(--ink-2);
 }
-.stat-tile .label { color: var(--ink-2); font-size: 12px; margin-bottom: 6px; }
-.stat-tile .value { font-size: 26px; font-weight: 600; }
-.stat-tile .value.status-good { color: var(--good); }
-.stat-tile .value.status-warning { color: #9a6b00; }
-.stat-tile .value.status-critical { color: var(--critical); }
-.charts-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
-.charts-row img { max-width: 100%; height: auto; display: block; }
-table { border-collapse: collapse; width: 100%; font-size: 13px; }
-th, td {
-  text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--gridline);
-  font-variant-numeric: tabular-nums;
+footer {
+  color: var(--muted); font-size: 12px; margin-top: 32px; padding-top: 16px;
+  border-top: 1px solid var(--gridline);
 }
-th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; }
-tr:last-child td { border-bottom: none; }
-.badge {
-  display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px;
-  font-weight: 600; color: #fff;
-}
-.badge-good { background: var(--good); }
-.badge-warning { background: var(--warning); color: #4a3400; }
-.badge-critical { background: var(--critical); }
-ul.warnings { margin: 0; padding: 0; list-style: none; }
-ul.warnings li {
-  padding: 8px 12px; margin-bottom: 6px; border-left: 3px solid var(--baseline);
-  background: var(--surface); border-radius: 0 6px 6px 0; font-size: 13px;
-}
-ul.warnings li.critical { border-left-color: var(--critical); }
-ul.warnings li.warning { border-left-color: var(--warning); }
-footer { color: var(--muted); font-size: 12px; margin-top: 40px; }
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
-@media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -77,115 +51,75 @@ footer { color: var(--muted); font-size: 12px; margin-top: 40px; }
   <header class="report-header">
     <h1>FIX Flow Analysis</h1>
     <div class="subtitle">
-      Correlation id <code>QR2026080500511</code> &middot; generated 2026-08-05 18:31:45 UTC &middot;
-      sources: client_leg.log, market_dump.log, market_leg.log
+      Correlation id <code>QR2026080500511</code> &middot; 10 message(s) &middot;
+      generated 2026-08-07 04:05:33 UTC &middot; sources: client_leg.log, market_dump.log, market_leg.log
     </div>
   </header>
 
-  <section>
-    <div class="kpi-row"><div class="stat-tile"><div class="label">Messages</div><div class="value status-good">10</div></div><div class="stat-tile"><div class="label">Parties</div><div class="value status-good">3</div></div><div class="stat-tile"><div class="label">Flow duration</div><div class="value status-good">723.0 ms</div></div><div class="stat-tile"><div class="label">Warnings</div><div class="value status-critical">4</div></div></div>
-  </section>
+  
 
-  <section><h2>Data Quality</h2><div class="card"><table><tbody><tr><td>Lines matched (grep-equivalent count)</td><td>15</td></tr><tr><td>Raw captures parsed</td><td>15</td></tr><tr><td>Logical messages (after collapsing duplicate captures)</td><td>10</td></tr><tr><td>Duplicate captures collapsed</td><td>5</td></tr><tr><td>Lines skipped (parse failure)</td><td>0</td></tr></tbody></table><p style="margin-top:12px; color:var(--ink-2); font-size:13px;">Every line that matched the id was successfully parsed -- nothing was silently dropped.</p></div></section>
-
-  <section>
-    <h2>Message Sequence</h2>
-    <div class="card scroll-x">
-      <svg viewBox="0 0 684 800" width="684" height="800" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" role="img" aria-label="Sequence diagram of the FIX message flow">
-<defs><marker id='arrowhead' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#52514e'/></marker></defs>
-<line x1="220.0" y1="56" x2="220.0" y2="776" stroke="#e1e0d9" stroke-width="1" stroke-dasharray="2,4" />
-<rect x="136" y="16" width="168" height="40" rx="6" fill="#2a78d6" />
+  <section class="card scroll-x diagram">
+    <svg viewBox="0 0 684 800" width="684" height="800" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" role="img" aria-label="Sequence diagram of the FIX message flow">
+<defs><marker id='arrowhead' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#3c4a5c'/></marker></defs>
+<line x1="220.0" y1="56" x2="220.0" y2="776" stroke="#dde2e8" stroke-width="1" stroke-dasharray="2,4" />
+<rect x="136" y="16" width="168" height="40" rx="2" fill="#1f3a5f" />
 <text x="220.0" y="40.0" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Trading Tool</text>
-<line x1="396.0" y1="56" x2="396.0" y2="776" stroke="#e1e0d9" stroke-width="1" stroke-dasharray="2,4" />
-<rect x="312" y="16" width="168" height="40" rx="6" fill="#eb6834" />
+<line x1="396.0" y1="56" x2="396.0" y2="776" stroke="#dde2e8" stroke-width="1" stroke-dasharray="2,4" />
+<rect x="312" y="16" width="168" height="40" rx="2" fill="#5c2a2e" />
 <text x="396.0" y="40.0" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">RTMA</text>
-<line x1="572.0" y1="56" x2="572.0" y2="776" stroke="#e1e0d9" stroke-width="1" stroke-dasharray="2,4" />
-<rect x="488" y="16" width="168" height="40" rx="6" fill="#1baf7a" />
+<line x1="572.0" y1="56" x2="572.0" y2="776" stroke="#dde2e8" stroke-width="1" stroke-dasharray="2,4" />
+<rect x="488" y="16" width="168" height="40" rx="2" fill="#2f4f3f" />
 <text x="572.0" y="40.0" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">TWB</text>
-<text x="118" y="96.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#898781">09:30:00.000</text>
-<line x1="220.0" y1="92.0" x2="396.0" y2="92.0" stroke="#52514e" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="308.0" y="72.0" text-anchor="middle" font-size="12" font-weight="600" fill="#52514e">QuoteRequest</text>
-<text x="308.0" y="85.0" text-anchor="middle" font-size="10" fill="#898781">EUR/USD Buy 5,000,000</text>
-<text x="118" y="168.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#898781">09:30:00.003</text>
-<line x1="396.0" y1="164.0" x2="572.0" y2="164.0" stroke="#52514e" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="484.0" y="144.0" text-anchor="middle" font-size="12" font-weight="600" fill="#52514e">QuoteRequest</text>
-<text x="484.0" y="157.0" text-anchor="middle" font-size="10" fill="#898781">EUR/USD Buy 5,000,000</text>
-<text x="118" y="240.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#898781">09:30:00.095</text>
-<line x1="572.0" y1="236.0" x2="396.0" y2="236.0" stroke="#52514e" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="484.0" y="216.0" text-anchor="middle" font-size="12" font-weight="600" fill="#52514e">Quote</text>
-<text x="484.0" y="229.0" text-anchor="middle" font-size="10" fill="#898781">EUR/USD Buy 5,000,000 @ 1.08420</text>
-<text x="118" y="312.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#898781">09:30:00.098</text>
-<line x1="396.0" y1="308.0" x2="220.0" y2="308.0" stroke="#52514e" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="308.0" y="288.0" text-anchor="middle" font-size="12" font-weight="600" fill="#52514e">Quote</text>
-<text x="308.0" y="301.0" text-anchor="middle" font-size="10" fill="#898781">EUR/USD Buy 5,000,000 @ 1.08420</text>
-<text x="118" y="384.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#898781">09:30:00.260</text>
-<rect x="66.8" y="355.0" width="51.2" height="16" rx="8" fill="#fab219" />
-<text x="92.4" y="367.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0b0b0b">+162ms</text>
-<line x1="220.0" y1="380.0" x2="396.0" y2="380.0" stroke="#52514e" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="308.0" y="360.0" text-anchor="middle" font-size="12" font-weight="600" fill="#52514e">NewOrderSingle</text>
-<text x="308.0" y="373.0" text-anchor="middle" font-size="10" fill="#898781">EUR/USD Buy 5,000,000 @ 1.08420</text>
-<text x="118" y="456.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#898781">09:30:00.263</text>
-<line x1="396.0" y1="452.0" x2="572.0" y2="452.0" stroke="#52514e" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="484.0" y="432.0" text-anchor="middle" font-size="12" font-weight="600" fill="#52514e">NewOrderSingle</text>
-<text x="484.0" y="445.0" text-anchor="middle" font-size="10" fill="#898781">EUR/USD Buy 5,000,000 @ 1.08420</text>
-<text x="118" y="528.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#898781">09:30:00.283</text>
-<line x1="572.0" y1="524.0" x2="396.0" y2="524.0" stroke="#52514e" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="484.0" y="504.0" text-anchor="middle" font-size="12" font-weight="600" fill="#52514e">ExecutionReport</text>
-<text x="484.0" y="517.0" text-anchor="middle" font-size="10" fill="#898781">EUR/USD Buy 5,000,000 New</text>
-<text x="118" y="600.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#898781">09:30:00.286</text>
-<line x1="396.0" y1="596.0" x2="220.0" y2="596.0" stroke="#52514e" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="308.0" y="576.0" text-anchor="middle" font-size="12" font-weight="600" fill="#52514e">ExecutionReport</text>
-<text x="308.0" y="589.0" text-anchor="middle" font-size="10" fill="#898781">EUR/USD Buy 5,000,000 New</text>
-<text x="118" y="672.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#898781">09:30:00.720</text>
-<rect x="66.8" y="643.0" width="51.2" height="16" rx="8" fill="#d03b3b" />
+<text x="118" y="96.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#6b7688">09:30:00.000</text>
+<line x1="220.0" y1="92.0" x2="396.0" y2="92.0" stroke="#3c4a5c" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="308.0" y="72.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3c4a5c">QuoteRequest</text>
+<text x="308.0" y="85.0" text-anchor="middle" font-size="10" fill="#6b7688">EUR/USD Buy 5,000,000</text>
+<text x="118" y="168.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#6b7688">09:30:00.003</text>
+<line x1="396.0" y1="164.0" x2="572.0" y2="164.0" stroke="#3c4a5c" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="484.0" y="144.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3c4a5c">QuoteRequest</text>
+<text x="484.0" y="157.0" text-anchor="middle" font-size="10" fill="#6b7688">EUR/USD Buy 5,000,000</text>
+<text x="118" y="240.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#6b7688">09:30:00.095</text>
+<line x1="572.0" y1="236.0" x2="396.0" y2="236.0" stroke="#3c4a5c" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="484.0" y="216.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3c4a5c">Quote</text>
+<text x="484.0" y="229.0" text-anchor="middle" font-size="10" fill="#6b7688">EUR/USD Buy 5,000,000 @ 1.08420</text>
+<text x="118" y="312.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#6b7688">09:30:00.098</text>
+<line x1="396.0" y1="308.0" x2="220.0" y2="308.0" stroke="#3c4a5c" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="308.0" y="288.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3c4a5c">Quote</text>
+<text x="308.0" y="301.0" text-anchor="middle" font-size="10" fill="#6b7688">EUR/USD Buy 5,000,000 @ 1.08420</text>
+<text x="118" y="384.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#6b7688">09:30:00.260</text>
+<rect x="66.8" y="355.0" width="51.2" height="16" rx="2" fill="#93650a" />
+<text x="92.4" y="367.0" text-anchor="middle" font-size="10" font-weight="600" fill="#ffffff">+162ms</text>
+<line x1="220.0" y1="380.0" x2="396.0" y2="380.0" stroke="#3c4a5c" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="308.0" y="360.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3c4a5c">NewOrderSingle</text>
+<text x="308.0" y="373.0" text-anchor="middle" font-size="10" fill="#6b7688">EUR/USD Buy 5,000,000 @ 1.08420</text>
+<text x="118" y="456.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#6b7688">09:30:00.263</text>
+<line x1="396.0" y1="452.0" x2="572.0" y2="452.0" stroke="#3c4a5c" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="484.0" y="432.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3c4a5c">NewOrderSingle</text>
+<text x="484.0" y="445.0" text-anchor="middle" font-size="10" fill="#6b7688">EUR/USD Buy 5,000,000 @ 1.08420</text>
+<text x="118" y="528.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#6b7688">09:30:00.283</text>
+<line x1="572.0" y1="524.0" x2="396.0" y2="524.0" stroke="#3c4a5c" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="484.0" y="504.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3c4a5c">ExecutionReport</text>
+<text x="484.0" y="517.0" text-anchor="middle" font-size="10" fill="#6b7688">EUR/USD Buy 5,000,000 New</text>
+<text x="118" y="600.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#6b7688">09:30:00.286</text>
+<line x1="396.0" y1="596.0" x2="220.0" y2="596.0" stroke="#3c4a5c" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="308.0" y="576.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3c4a5c">ExecutionReport</text>
+<text x="308.0" y="589.0" text-anchor="middle" font-size="10" fill="#6b7688">EUR/USD Buy 5,000,000 New</text>
+<text x="118" y="672.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#6b7688">09:30:00.720</text>
+<rect x="66.8" y="643.0" width="51.2" height="16" rx="2" fill="#9c2f2f" />
 <text x="92.4" y="655.0" text-anchor="middle" font-size="10" font-weight="600" fill="#ffffff">+434ms</text>
-<line x1="572.0" y1="668.0" x2="396.0" y2="668.0" stroke="#52514e" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="484.0" y="648.0" text-anchor="middle" font-size="12" font-weight="600" fill="#52514e">ExecutionReport</text>
-<text x="484.0" y="661.0" text-anchor="middle" font-size="10" fill="#898781">EUR/USD Buy 5,000,000 @ 1.08420 Trade</text>
-<text x="118" y="744.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#898781">09:30:00.723</text>
-<line x1="396.0" y1="740.0" x2="220.0" y2="740.0" stroke="#52514e" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="308.0" y="720.0" text-anchor="middle" font-size="12" font-weight="600" fill="#52514e">ExecutionReport</text>
-<text x="308.0" y="733.0" text-anchor="middle" font-size="10" fill="#898781">EUR/USD Buy 5,000,000 @ 1.08420 Trade</text>
+<line x1="572.0" y1="668.0" x2="396.0" y2="668.0" stroke="#3c4a5c" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="484.0" y="648.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3c4a5c">ExecutionReport</text>
+<text x="484.0" y="661.0" text-anchor="middle" font-size="10" fill="#6b7688">EUR/USD Buy 5,000,000 @ 1.08420 Trade</text>
+<text x="118" y="744.0" text-anchor="end" font-size="11" font-variant-numeric="tabular-nums" fill="#6b7688">09:30:00.723</text>
+<line x1="396.0" y1="740.0" x2="220.0" y2="740.0" stroke="#3c4a5c" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="308.0" y="720.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3c4a5c">ExecutionReport</text>
+<text x="308.0" y="733.0" text-anchor="middle" font-size="10" fill="#6b7688">EUR/USD Buy 5,000,000 @ 1.08420 Trade</text>
 </svg>
-    </div>
-  </section>
-
-  <section>
-    <h2>Latency</h2>
-    <div class="charts-row"><div><img src="img/hop_latency.png" alt="hop_latency.png" /></div><div><img src="img/messages_by_party.png" alt="messages_by_party.png" /></div></div>
-  </section>
-
-  <section>
-    <h2>Milestones</h2>
-    <div class="card"><table><thead><tr><th>Milestone</th><th>Latency</th><th>Status</th></tr></thead><tbody><tr><td>RTMA quote response time</td><td>98.0 ms</td><td><span class="badge badge-good">Good</span></td></tr><tr><td>TWB quote response time</td><td>92.0 ms</td><td><span class="badge badge-good">Good</span></td></tr><tr><td>Order ack latency (RTMA)</td><td>26.0 ms</td><td><span class="badge badge-good">Good</span></td></tr><tr><td>Ack to fill latency (RTMA)</td><td>437.0 ms</td><td><span class="badge badge-critical">Critical</span></td></tr><tr><td>Order ack latency (TWB)</td><td>20.0 ms</td><td><span class="badge badge-good">Good</span></td></tr><tr><td>Ack to fill latency (TWB)</td><td>437.0 ms</td><td><span class="badge badge-critical">Critical</span></td></tr></tbody></table></div>
-  </section>
-
-  <section>
-    <h2>Hop-by-hop Latency</h2>
-    <div class="card scroll-x"><table><thead><tr><th>#</th><th>Transition</th><th>Timestamp</th><th>Latency</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>QuoteRequest &rarr; QuoteRequest</td><td>2026-08-05T09:30:00.003000</td><td>3.0 ms</td><td><span class="badge badge-good">Good</span></td></tr><tr><td>2</td><td>QuoteRequest &rarr; Quote</td><td>2026-08-05T09:30:00.095000</td><td>92.0 ms</td><td><span class="badge badge-good">Good</span></td></tr><tr><td>3</td><td>Quote &rarr; Quote</td><td>2026-08-05T09:30:00.098000</td><td>3.0 ms</td><td><span class="badge badge-good">Good</span></td></tr><tr><td>4</td><td>Quote &rarr; NewOrderSingle</td><td>2026-08-05T09:30:00.260000</td><td>162.0 ms</td><td><span class="badge badge-warning">Warning</span></td></tr><tr><td>5</td><td>NewOrderSingle &rarr; NewOrderSingle</td><td>2026-08-05T09:30:00.263000</td><td>3.0 ms</td><td><span class="badge badge-good">Good</span></td></tr><tr><td>6</td><td>NewOrderSingle &rarr; ExecutionReport</td><td>2026-08-05T09:30:00.283000</td><td>20.0 ms</td><td><span class="badge badge-good">Good</span></td></tr><tr><td>7</td><td>ExecutionReport &rarr; ExecutionReport</td><td>2026-08-05T09:30:00.286000</td><td>3.0 ms</td><td><span class="badge badge-good">Good</span></td></tr><tr><td>8</td><td>ExecutionReport &rarr; ExecutionReport</td><td>2026-08-05T09:30:00.720000</td><td>434.0 ms</td><td><span class="badge badge-critical">Critical</span></td></tr><tr><td>9</td><td>ExecutionReport &rarr; ExecutionReport</td><td>2026-08-05T09:30:00.723000</td><td>3.0 ms</td><td><span class="badge badge-good">Good</span></td></tr></tbody></table></div>
-  </section>
-
-  <section>
-    <div class="two-col">
-      <div>
-        <h2>Messages by Party</h2>
-        <div class="card"><table><thead><tr><th>Party</th><th>Messages</th></tr></thead><tbody><tr><td>RTMA</td><td>5</td></tr><tr><td>TWB</td><td>3</td></tr><tr><td>Trading Tool</td><td>2</td></tr></tbody></table></div>
-      </div>
-      <div>
-        <h2>Messages by Type</h2>
-        <div class="card"><table><thead><tr><th>Message Type</th><th>Messages</th></tr></thead><tbody><tr><td>ExecutionReport</td><td>4</td></tr><tr><td>QuoteRequest</td><td>2</td></tr><tr><td>Quote</td><td>2</td></tr><tr><td>NewOrderSingle</td><td>2</td></tr></tbody></table></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Warnings</h2>
-    <ul class="warnings"><li class="warning">hop 4 (Quote -&gt; NewOrderSingle) latency 162.0ms is warning</li><li class="critical">hop 8 (ExecutionReport -&gt; ExecutionReport) latency 434.0ms is critical</li><li class="critical">Ack to fill latency (RTMA): 437.0ms is critical</li><li class="critical">Ack to fill latency (TWB): 437.0ms is critical</li></ul>
   </section>
 
   <footer>
-    Generated by fixanalyser v1.0.0 &middot; KPIs: <code>kpis.json</code> &middot;
-    thresholds: warn &ge; 150ms, critical &ge; 400ms
+    Generated by fixanalyser v1.0.0 &middot;
+    latency thresholds: warn &ge; 150ms, critical &ge; 400ms
   </footer>
 </div>
 </body>

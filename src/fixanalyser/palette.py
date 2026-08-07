@@ -1,30 +1,32 @@
-"""Shared colour tokens for charts.py and sequence_diagram.py.
+"""Shared colour tokens for the sequence diagram.
 
-Light-surface subset of the bank-neutral reference palette: fixed-order
-categorical hues for party identity, reserved status hues for severity.
-Swap these values to adopt a house palette; nothing else needs to change.
+A restrained, low-chroma palette in keeping with an institutional-bank
+report: deep, desaturated hues for party identity rather than bright
+consumer-app colours, cool neutral ink/surface tones, and muted status
+colours for severity. Swap these values to adopt a house palette; nothing
+else needs to change.
 """
 
-SURFACE = "#fcfcfb"
-PAGE = "#f9f9f7"
-PRIMARY_INK = "#0b0b0b"
-SECONDARY_INK = "#52514e"
-MUTED_INK = "#898781"
-GRIDLINE = "#e1e0d9"
-BASELINE = "#c3c2b7"
-BORDER = "rgba(11,11,11,0.10)"
+SURFACE = "#ffffff"
+PAGE = "#f4f6f8"
+PRIMARY_INK = "#101a24"
+SECONDARY_INK = "#3c4a5c"
+MUTED_INK = "#6b7688"
+GRIDLINE = "#dde2e8"
+BASELINE = "#b7c0cc"
+BORDER = "rgba(16,26,36,0.12)"
 
-STATUS_COLOR = {"good": "#0ca30c", "warning": "#fab219", "critical": "#d03b3b"}
+STATUS_COLOR = {"good": "#1e6b38", "warning": "#93650a", "critical": "#9c2f2f"}
 
 CATEGORICAL = [
-    "#2a78d6",  # blue
-    "#eb6834",  # orange
-    "#1baf7a",  # aqua
-    "#eda100",  # yellow
-    "#e87ba4",  # magenta
-    "#008300",  # green
-    "#4a3aa7",  # violet
-    "#e34948",  # red
+    "#1f3a5f",  # navy
+    "#5c2a2e",  # oxblood
+    "#2f4f3f",  # forest
+    "#37536b",  # steel
+    "#6b5423",  # bronze
+    "#463a54",  # aubergine
+    "#4a4038",  # walnut
+    "#454545",  # charcoal
 ]
 
 

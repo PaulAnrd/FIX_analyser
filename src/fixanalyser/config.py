@@ -59,8 +59,8 @@ def load_config(path: str | Path) -> Settings:
         log_timestamp_format=parser.get(
             "general", "log_timestamp_format", fallback="%Y-%m-%dT%H:%M:%S.%f"
         ),
-        latency_warn_ms=parser.getfloat("kpi", "latency_warn_ms", fallback=150.0),
-        latency_critical_ms=parser.getfloat("kpi", "latency_critical_ms", fallback=400.0),
+        latency_warn_ms=parser.getfloat("latency", "latency_warn_ms", fallback=150.0),
+        latency_critical_ms=parser.getfloat("latency", "latency_critical_ms", fallback=400.0),
         tags=tags,
         msgtype=section_str("msgtype"),
         side=section_str("side"),

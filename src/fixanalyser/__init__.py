@@ -1,7 +1,7 @@
-"""fixanalyser -- extract, correlate and report on FIX message flows.
+"""fixanalyser -- extract, correlate and diagram FIX message flows.
 
-Pipeline: log/ (raw engine logs) -> extract+sort -> data/ (merged flow) ->
-kpi+charts+report -> output/.
+Pipeline: data/ (raw engine logs) -> extract+sort+dedup -> output/<id>/report.html
+(a sequence diagram of the flow).
 """
 
 __version__ = "1.0.0"

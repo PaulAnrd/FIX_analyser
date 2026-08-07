@@ -16,7 +16,7 @@ SRC_DIR = Path(__file__).resolve().parent
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from fixanalyser import charts, kpi, report, sample_data  # noqa: E402
+from fixanalyser import report, sample_data  # noqa: E402
 from fixanalyser.config import load_config  # noqa: E402
 from fixanalyser.extract import deduplicate_by_message, extract_messages, write_merged_log  # noqa: E402
 
@@ -79,35 +79,12 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     flow = deduplicate_by_message(extraction.messages)
     logger.info("%d logical messages after collapsing duplicate captures", len(flow))
 
-    data_quality = {
-        "source_files": [str(p) for p in log_files],
-        "audit_trail": str(merged_path),
-        "lines_matched": extraction.lines_matched,
-        "raw_captures": len(extraction.messages),
-        "logical_messages": len(flow),
-        "duplicate_captures_collapsed": len(extraction.messages) - len(flow),
-        "skipped": extraction.skipped,
-    }
-
     # Everything for this id lives under its own directory -- analyzing a
-    # different id never overwrites a previous run's report or charts.
+    # different id never overwrites a previous run's report.
     run_dir = args.output_dir / args.id
 
-    kpis = kpi.compute_kpis(flow, args.id, settings, data_quality=data_quality)
-    kpi_path = run_dir / "kpis.json"
-    kpi.write_kpis(kpis, kpi_path)
-    logger.info("KPIs written to %s", kpi_path)
-
-    img_dir = run_dir / "img"
-    chart_files = {
-        "hop_latency.png": charts.render_hop_latency_chart(kpis, img_dir / "hop_latency.png"),
-        "messages_by_party.png": charts.render_messages_by_party_chart(
-            kpis, img_dir / "messages_by_party.png"
-        ),
-    }
-
     html = report.render_html_report(
-        kpis, flow, settings, chart_files, [p.name for p in log_files]
+        args.id, flow, settings, [p.name for p in log_files], skipped=extraction.skipped
     )
     report_path = run_dir / "report.html"
     report.write_report(html, report_path)
@@ -117,7 +94,6 @@ def cmd_analyze(args: argparse.Namespace) -> int:
         f"Analyzed {len(flow)} messages ({len(extraction.messages)} raw log lines, "
         f"{len(extraction.skipped)} skipped) for {args.id}"
     )
-    print(f"  KPIs:   {kpi_path}")
     print(f"  Report: {report_path}")
     return 0
 

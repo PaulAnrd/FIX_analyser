@@ -17,7 +17,6 @@ if str(SRC_DIR) not in sys.path:
 
 from fixanalyser.config import load_config  # noqa: E402
 from fixanalyser.extract import deduplicate_by_message, extract_messages  # noqa: E402
-from fixanalyser.kpi import compute_kpis  # noqa: E402
 from fixanalyser.models import FixMessage, parse_fix_body  # noqa: E402
 from fixanalyser.report import render_html_report  # noqa: E402
 from fixanalyser.sample_data import DEFAULT_QUOTE_ID, generate_sample_logs  # noqa: E402
@@ -197,55 +196,6 @@ class ExtractMessagesTests(unittest.TestCase):
         self.assertEqual(len(flow), 2)
 
 
-class ComputeKpisTests(unittest.TestCase):
-    def setUp(self):
-        self.settings = load_config(CONFIG_PATH)
-
-    def _msg(self, ts: str, sender: str, target: str, **tags) -> FixMessage:
-        parsed = {35: tags.pop("msg_type"), 49: sender, 56: target}
-        parsed.update(tags)
-        return FixMessage(
-            log_timestamp=datetime.fromisoformat(ts),
-            direction="SEND",
-            source_file="test.log",
-            line_no=1,
-            tags=parsed,
-        )
-
-    def test_empty_flow(self):
-        kpis = compute_kpis([], "Q1", self.settings)
-        self.assertEqual(kpis["message_count"], 0)
-        self.assertIn("warnings", kpis)
-
-    def test_hop_latency_and_severity(self):
-        messages = [
-            self._msg("2026-08-05T09:30:00.000", "CLIENT", "IG", msg_type="R"),
-            self._msg("2026-08-05T09:30:00.500", "IG", "CLIENT", msg_type="S"),  # 500ms -> critical
-        ]
-        kpis = compute_kpis(messages, "Q1", self.settings)
-        self.assertEqual(kpis["message_count"], 2)
-        self.assertEqual(len(kpis["hop_latencies"]), 1)
-        self.assertEqual(kpis["hop_latencies"][0]["severity"], "critical")
-        self.assertTrue(any("critical" in w for w in kpis["warnings"]))
-
-    def test_quote_response_milestone(self):
-        messages = [
-            FixMessage(
-                log_timestamp=datetime.fromisoformat("2026-08-05T09:30:00.000"),
-                direction="SEND", source_file="t", line_no=1,
-                tags={35: "R", 49: "CLIENT", 56: "IG", 131: "Q1"},
-            ),
-            FixMessage(
-                log_timestamp=datetime.fromisoformat("2026-08-05T09:30:00.050"),
-                direction="SEND", source_file="t", line_no=2,
-                tags={35: "S", 49: "IG", 56: "CLIENT", 131: "Q1"},
-            ),
-        ]
-        kpis = compute_kpis(messages, "Q1", self.settings)
-        self.assertIn("quote_response_IG", kpis["milestones"])
-        self.assertAlmostEqual(kpis["milestones"]["quote_response_IG"]["latency_ms"], 50.0)
-
-
 class SequenceDiagramTests(unittest.TestCase):
     def setUp(self):
         self.settings = load_config(CONFIG_PATH)
@@ -292,12 +242,16 @@ class SampleDataTests(unittest.TestCase):
             self.assertEqual(result.skipped, [])
             flow = deduplicate_by_message(result.messages)
             self.assertEqual(len(flow), 10)
-            kpis = compute_kpis(flow, DEFAULT_QUOTE_ID, settings)
-            self.assertEqual(kpis["message_count"], 10)
-            self.assertEqual(set(kpis["parties"]), {"Trading Tool", "RTMA", "TWB"})
-            self.assertIn("quote_response_TWB", kpis["milestones"])
-            self.assertIn("ack_to_fill_TWB", kpis["milestones"])
-            self.assertEqual(kpis["milestones"]["ack_to_fill_TWB"]["severity"], "critical")
+            parties = {settings.party_name(m.sender) for m in flow} | {
+                settings.party_name(m.target) for m in flow
+            }
+            self.assertEqual(parties, {"Trading Tool", "RTMA", "TWB"})
+            # the fill arrives slowly by design -- at least one hop must classify critical.
+            deltas_ms = [
+                (flow[i].log_timestamp - flow[i - 1].log_timestamp).total_seconds() * 1000
+                for i in range(1, len(flow))
+            ]
+            self.assertIn("critical", [classify(d, settings) for d in deltas_ms])
 
     def test_different_venue_is_isolated_per_run(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -306,10 +260,8 @@ class SampleDataTests(unittest.TestCase):
             settings = load_config(CONFIG_PATH)
             result = extract_messages(list(written.values()), DEFAULT_QUOTE_ID, settings)
             flow = deduplicate_by_message(result.messages)
-            kpis = compute_kpis(flow, DEFAULT_QUOTE_ID, settings)
             # BGG has no [parties] entry -- must fall back to the raw CompID.
-            self.assertIn("BGG", kpis["parties"])
-            self.assertIn("quote_response_BGG", kpis["milestones"])
+            self.assertIn("BGG", {settings.party_name(m.sender) for m in flow})
 
 
 class RobustnessTests(unittest.TestCase):
@@ -333,23 +285,18 @@ class RobustnessTests(unittest.TestCase):
                 tags={35: "ZZ", 49: "BAR_GATEWAY", 56: "XYZ_VENUE", 131: "Q1", 5002: "custom-b"},
             ),
         ]
-        kpis = compute_kpis(messages, "Q1", self.settings)
-        self.assertEqual(kpis["message_count"], 2)
-        self.assertEqual(set(kpis["parties"]), {"FOO_TOOL", "BAR_GATEWAY", "XYZ_VENUE"})
-        # "ZZ" isn't in [msgtype] -- falls back to the raw code, doesn't vanish.
-        self.assertIn("ZZ", kpis["messages_by_type"])
-        # No R/S/D/8 pattern in this data -- milestones are simply empty, not an error.
-        self.assertEqual(kpis["milestones"], {})
         # Custom/proprietary tags aren't in [tags] -- fall back to the tag number.
         self.assertEqual(self.settings.tag_name(5001), "5001")
+        # "ZZ" isn't in [msgtype] -- falls back to the raw code, doesn't vanish.
+        self.assertEqual(self.settings.msgtype_name("ZZ"), "ZZ")
 
         svg = build_sequence_diagram_svg(messages, self.settings)
         self.assertIn("FOO_TOOL", svg)
         self.assertIn("XYZ_VENUE", svg)
 
-        html = render_html_report(kpis, messages, self.settings, {}, ["t"])
+        html = render_html_report("Q1", messages, self.settings, ["t"])
         self.assertIn("FOO_TOOL", html)
-        self.assertIn("No named milestones", html)
+        self.assertIn("XYZ_VENUE", html)
 
 
 if __name__ == "__main__":

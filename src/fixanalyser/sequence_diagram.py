@@ -20,7 +20,7 @@ ROW_HEIGHT = 72
 TOP_PAD = 16
 BOTTOM_PAD = 24
 RIGHT_PAD = 24
-OVERFLOW_COLOR = "#c3c2b7"
+OVERFLOW_COLOR = "#5b6472"
 
 
 def _party_order(messages: list[FixMessage]) -> list[str]:
@@ -98,7 +98,7 @@ def build_sequence_diagram_svg(messages: list[FixMessage], settings: Settings) -
         box_x = LEFT_MARGIN + LANE_WIDTH * i + 4
         svg.append(
             f'<rect x="{box_x}" y="{TOP_PAD}" width="{LANE_WIDTH - 8}" height="{HEADER_HEIGHT}" '
-            f'rx="6" fill="{color}" />'
+            f'rx="2" fill="{color}" />'
         )
         label = xml_escape(settings.party_name(party))
         svg.append(
@@ -130,7 +130,7 @@ def build_sequence_diagram_svg(messages: list[FixMessage], settings: Settings) -
                 badge_x = LEFT_MARGIN - 14 - badge_width
                 svg.append(
                     f'<rect x="{badge_x}" y="{row_y - 25}" width="{badge_width}" height="16" '
-                    f'rx="8" fill="{badge_color}" />'
+                    f'rx="2" fill="{badge_color}" />'
                 )
                 svg.append(
                     f'<text x="{badge_x + badge_width / 2}" y="{row_y - 13}" text-anchor="middle" '
